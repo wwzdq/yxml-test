@@ -1,0 +1,1621 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>异性魅力评估量表（科学版）</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+    <style>
+        :root {
+            --primary-color: #3f51b5;
+            --primary-light: #757de8;
+            --primary-dark: #002984;
+            --secondary-color: #f5f5f5;
+            --accent-color: #ff4081;
+            --text-primary: #212121;
+            --text-secondary: #757575;
+            --success-color: #4caf50;
+            --warning-color: #ff9800;
+            --info-color: #2196f3;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: var(--text-primary);
+            line-height: 1.6;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* 首页样式 */
+        .page {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 30px;
+            margin-bottom: 30px;
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .header h1 {
+            color: var(--primary-dark);
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+        
+        .feature-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 25px 0;
+        }
+        
+        .feature-item {
+            flex: 1 1 200px;
+            background-color: #f8f9fa;
+            border-radius: var(--border-radius);
+            padding: 20px;
+            border-left: 4px solid var(--primary-color);
+        }
+        
+        .feature-item i {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .feature-item h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--primary-dark);
+        }
+        
+        .instructions {
+            background-color: #f0f7ff;
+            border-radius: var(--border-radius);
+            padding: 20px;
+            margin: 25px 0;
+            border-left: 4px solid var(--info-color);
+        }
+        
+        .instructions h3 {
+            color: var(--info-color);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(63, 81, 181, 0.3);
+        }
+        
+        .btn-secondary {
+            background-color: #e0e0e0;
+            color: var(--text-primary);
+        }
+        
+        .btn-secondary:hover {
+            background-color: #d0d0d0;
+        }
+        
+        .btn-accent {
+            background-color: var(--accent-color);
+        }
+        
+        .btn-accent:hover {
+            background-color: #e91e63;
+        }
+        
+        .btn-info {
+            background-color: var(--info-color);
+        }
+        
+        .btn-info:hover {
+            background-color: #0b7dda;
+        }
+        
+        .center {
+            text-align: center;
+        }
+        
+        /* 测试页样式 */
+        .question-container {
+            margin: 25px 0;
+        }
+        
+        .question-number {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 5px;
+        }
+        
+        .question-text {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+            color: var(--primary-dark);
+        }
+        
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .option:hover {
+            border-color: var(--primary-light);
+            background-color: #f5f7ff;
+        }
+        
+        .option.selected {
+            border-color: var(--primary-color);
+            background-color: #edf0ff;
+        }
+        
+        .option input {
+            display: none;
+        }
+        
+        .option-label {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            cursor: pointer;
+        }
+        
+        .option-circle {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2px solid #bdbdbd;
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        
+        .option.selected .option-circle {
+            border-color: var(--primary-color);
+            background-color: var(--primary-color);
+        }
+        
+        .option.selected .option-circle::after {
+            content: "";
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: white;
+        }
+        
+        .option-text {
+            font-size: 1.05rem;
+            color: var(--text-primary);
+        }
+        
+        .option-value {
+            margin-left: auto;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+        
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        
+        /* 结果页样式 */
+        .score-display {
+            text-align: center;
+            margin: 25px 0;
+            padding: 20px;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            border-radius: var(--border-radius);
+            color: white;
+        }
+        
+        .total-score {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+        
+        .score-label {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .level-indicator {
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            margin: 15px 0;
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .radar-container {
+            margin: 30px 0;
+            position: relative;
+            height: 300px;
+        }
+        
+        .dimension-scores {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 30px 0;
+        }
+        
+        .dimension-score {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            border-left: 4px solid var(--primary-color);
+        }
+        
+        .dimension-name {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--primary-dark);
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .dimension-value {
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+        
+        .dimension-bar {
+            height: 10px;
+            background-color: #e0e0e0;
+            border-radius: 5px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+        
+        .dimension-fill {
+            height: 100%;
+            background-color: var(--primary-color);
+            border-radius: 5px;
+            width: 0%;
+            transition: width 1.5s ease;
+        }
+        
+        .report-section {
+            margin: 30px 0;
+            padding: 25px;
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+        }
+        
+        .report-section h3 {
+            color: var(--primary-dark);
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .report-section h3 i {
+            color: var(--primary-color);
+        }
+        
+        .action-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 30px 0;
+        }
+        
+        /* 咨询确认页面 */
+        .confirm-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            display: none;
+        }
+        
+        .confirm-modal.active {
+            display: flex;
+        }
+        
+        .confirm-content {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 30px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .confirm-content h3 {
+            color: var(--primary-dark);
+            margin-bottom: 15px;
+        }
+        
+        .confirm-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+            justify-content: center;
+        }
+        
+        /* 进度条 */
+        .progress-container {
+            margin: 20px 0 30px;
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background-color: #e0e0e0;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background-color: var(--primary-color);
+            border-radius: 4px;
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 8px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+        
+        /* 响应式调整 */
+        @media (max-width: 600px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .page {
+                padding: 20px 15px;
+            }
+            
+            .header h1 {
+                font-size: 1.5rem;
+            }
+            
+            .question-text {
+                font-size: 1.1rem;
+            }
+            
+            .action-buttons {
+                grid-template-columns: 1fr;
+            }
+            
+            .dimension-scores {
+                grid-template-columns: 1fr;
+            }
+            
+            .feature-list {
+                flex-direction: column;
+            }
+            
+            .total-score {
+                font-size: 2.8rem;
+            }
+            
+            .radar-container {
+                height: 250px;
+            }
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-top: 30px;
+            border-top: 1px solid #eee;
+        }
+        
+        .footer a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+        
+        /* 加载动画 */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* 选项选择后的自动跳转提示 */
+        .auto-navigate {
+            text-align: center;
+            margin-top: 20px;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 0.5; }
+            50% { opacity: 1; }
+            100% { opacity: 0.5; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 首页 -->
+        <div class="page active" id="home-page">
+            <div class="header">
+                <h1><i class="fas fa-chart-line"></i> 异性魅力评估量表（科学版）</h1>
+                <p>基于进化心理学、社会交换理论及人格心理学的科学评估工具</p>
+            </div>
+            
+            <div class="feature-list">
+                <div class="feature-item">
+                    <i class="fas fa-brain"></i>
+                    <h3>科学理论基础</h3>
+                    <p>基于进化心理学、社会交换理论、人格心理学等多学科经典理论，确保评估维度的科学性与合理性。</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-ruler-combined"></i>
+                    <h3>多维度评估</h3>
+                    <p>涵盖生理吸引力、人格特质、沟通能力、情绪价值、资源责任、自我接纳6个核心维度，全面评估异性魅力。</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-chart-pie"></i>
+                    <h3>个性化报告</h3>
+                    <p>根据测试结果动态生成详细报告与个性化提升建议，帮助您了解优势与不足。</p>
+                </div>
+            </div>
+            
+            <div class="instructions">
+                <h3><i class="fas fa-info-circle"></i> 作答要求与提示</h3>
+                <ul style="padding-left: 20px; margin-top: 10px;">
+                    <li>本量表共30题，每题有5个选项，请根据您的实际情况选择最符合的选项</li>
+                    <li>所有题目均无对错之分，请务必真实作答，确保评估结果准确</li>
+                    <li>测试大约需要10-15分钟，请选择一个安静的环境，集中注意力完成</li>
+                    <li>选择答案后会自动跳转到下一题，如需修改可点击"上一题"按钮</li>
+                    <li>评估结果仅用于自我了解与提升，我们不会保存您的任何个人数据</li>
+                </ul>
+            </div>
+            
+            <div class="center">
+                <button class="btn btn-accent" id="start-test">
+                    <i class="fas fa-play-circle"></i> 开始测试
+                </button>
+            </div>
+        </div>
+        
+        <!-- 测试页面 -->
+        <div class="page" id="test-page">
+            <div class="header">
+                <h2>异性魅力评估测试</h2>
+                <p>请根据您的实际情况选择最符合的选项</p>
+            </div>
+            
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <div class="progress-text">
+                    <span>进度: <span id="current-question">1</span>/30</span>
+                    <span id="progress-percent">3%</span>
+                </div>
+            </div>
+            
+            <div class="question-container">
+                <div class="question-number">问题 <span id="q-number">1</span></div>
+                <div class="question-text" id="question-text"></div>
+                
+                <div class="options-container" id="options-container">
+                    <!-- 选项将通过JS动态生成 -->
+                </div>
+                
+                <div class="auto-navigate" id="auto-navigate" style="display: none;">
+                    已选择答案，自动跳转中...
+                </div>
+            </div>
+            
+            <div class="navigation-buttons">
+                <button class="btn btn-secondary" id="prev-btn" style="display: none;">
+                    <i class="fas fa-arrow-left"></i> 上一题
+                </button>
+                <button class="btn btn-accent" id="submit-btn" style="display: none;">
+                    <i class="fas fa-chart-bar"></i> 查看结果
+                </button>
+            </div>
+        </div>
+        
+        <!-- 结果页面 -->
+        <div class="page" id="result-page">
+            <div class="header">
+                <h2>您的异性魅力评估报告</h2>
+                <p>基于科学理论的个性化评估结果与提升建议</p>
+            </div>
+            
+            <div class="score-display">
+                <div class="total-score" id="total-score">0/150</div>
+                <div class="score-label">综合魅力指数</div>
+                <div class="level-indicator" id="level-indicator">评估中...</div>
+            </div>
+            
+            <div class="radar-container">
+                <canvas id="radar-chart"></canvas>
+            </div>
+            
+            <div class="dimension-scores" id="dimension-scores">
+                <!-- 维度分数将通过JS动态生成 -->
+            </div>
+            
+            <div class="report-section">
+                <h3><i class="fas fa-file-alt"></i> 综合评估报告</h3>
+                <div id="general-report">
+                    <!-- 报告内容将通过JS动态生成 -->
+                </div>
+            </div>
+            
+            <div class="report-section">
+                <h3><i class="fas fa-lightbulb"></i> 个性化提升建议</h3>
+                <div id="recommendations">
+                    <!-- 建议内容将通过JS动态生成 -->
+                </div>
+            </div>
+            
+            <div class="action-buttons">
+                <div class="button-column">
+                    <button class="btn btn-info" id="save-result">
+                        <i class="fas fa-download"></i> 保存结果
+                    </button>
+                    <button class="btn btn-secondary" id="back-home">
+                        <i class="fas fa-home"></i> 回到首页
+                    </button>
+                </div>
+                <div class="button-column">
+                    <button class="btn btn-accent" id="deep-consult">
+                        <i class="fas fa-comments"></i> 深度咨询
+                    </button>
+                    <button class="btn" id="more-tests">
+                        <i class="fas fa-list"></i> 更多测试
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 咨询确认模态框 -->
+    <div class="confirm-modal" id="confirm-modal">
+        <div class="confirm-content">
+            <h3><i class="fas fa-exclamation-circle"></i> 请保存测试结果</h3>
+            <p>在进行深度咨询前，请务必先保存本次测试结果，以便咨询师更好地了解您的情况。</p>
+            <div class="confirm-buttons">
+                <button class="btn btn-secondary" id="go-save">
+                    <i class="fas fa-save"></i> 去保存
+                </button>
+                <button class="btn btn-accent" id="go-consult">
+                    我已保存，去咨询
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 图片生成临时容器 -->
+    <div id="temp-canvas-container" style="position:absolute; left:-9999px; top:-9999px; width:800px; background:white; padding:20px;"></div>
+    
+    <div class="footer">
+        <p>本评估工具基于科学心理学理论构建，结果仅供参考，不构成专业心理咨询建议。</p>
+        <p>© 2023 异性魅力评估量表（科学版） | 基于进化心理学、社会交换理论、人格心理学</p>
+    </div>
+
+    <script>
+        // 测试数据 - 来自文档的30个问题
+        const questions = [
+            // 维度1：生理吸引力（5题）
+            {
+                text: "我会注重自身形象管理（如整洁着装、合理体态），保持外在清爽得体。",
+                dimension: "生理吸引力",
+                dimensionIndex: 0
+            },
+            {
+                text: "我的体态匀称，无明显影响观感的不良习惯（如含胸驼背、眼神涣散）。",
+                dimension: "生理吸引力",
+                dimensionIndex: 0
+            },
+            {
+                text: "我会保持个人卫生（如口腔清洁、皮肤状态良好），避免出现影响交往的异味或污渍。",
+                dimension: "生理吸引力",
+                dimensionIndex: 0
+            },
+            {
+                text: "我的面部表情自然亲和，与人对视时眼神真诚不躲闪。",
+                dimension: "生理吸引力",
+                dimensionIndex: 0
+            },
+            {
+                text: "我会根据场合调整外在形象，展现符合场景的气质（如正式场合庄重、休闲场合轻松）。",
+                dimension: "生理吸引力",
+                dimensionIndex: 0
+            },
+            // 维度2：人格特质（5题）
+            {
+                text: "我待人真诚，不刻意伪装自己，能做到言行一致。",
+                dimension: "人格特质",
+                dimensionIndex: 1
+            },
+            {
+                text: "我具备较强的同理心，能感知并理解他人的情绪与需求。",
+                dimension: "人格特质",
+                dimensionIndex: 1
+            },
+            {
+                text: "我面对困难或冲突时，能保持冷静，不轻易发脾气或逃避问题。",
+                dimension: "人格特质",
+                dimensionIndex: 1
+            },
+            {
+                text: "我有自己的原则与底线，在交往中不盲目迎合他人。",
+                dimension: "人格特质",
+                dimensionIndex: 1
+            },
+            {
+                text: "我乐于分享，对待他人友善包容，不吝啬表达善意。",
+                dimension: "人格特质",
+                dimensionIndex: 1
+            },
+            // 维度3：沟通与社交能力（5题）
+            {
+                text: "我能清晰、准确地表达自己的想法与感受，不产生歧义。",
+                dimension: "沟通与社交能力",
+                dimensionIndex: 2
+            },
+            {
+                text: "与人交谈时，我会主动倾听，不随意打断他人，还能给出回应（如点头、追问）。",
+                dimension: "沟通与社交能力",
+                dimensionIndex: 2
+            },
+            {
+                text: "我能根据交往对象的性格与场景，调整沟通语气与话题方向。",
+                dimension: "沟通与社交能力",
+                dimensionIndex: 2
+            },
+            {
+                text: "在社交场合中，我能自然融入群体，不感到过度紧张或尴尬。",
+                dimension: "沟通与社交能力",
+                dimensionIndex: 2
+            },
+            {
+                text: "我能妥善处理交往中的小矛盾，避免冲突升级。",
+                dimension: "沟通与社交能力",
+                dimensionIndex: 2
+            },
+            // 维度4：情绪价值供给（5题）
+            {
+                text: "当他人情绪低落时，我能给予安慰与鼓励，传递积极情绪。",
+                dimension: "情绪价值供给",
+                dimensionIndex: 3
+            },
+            {
+                text: "我自身情绪状态稳定，很少因琐事陷入负面情绪并影响他人。",
+                dimension: "情绪价值供给",
+                dimensionIndex: 3
+            },
+            {
+                text: "我能发现他人的优点并主动赞美，让对方感受到被认可。",
+                dimension: "情绪价值供给",
+                dimensionIndex: 3
+            },
+            {
+                text: "与我相处时，他人能感到轻松愉快，不产生压抑感。",
+                dimension: "情绪价值供给",
+                dimensionIndex: 3
+            },
+            {
+                text: "我会关注他人的情绪变化，及时调整相处模式以适配对方状态。",
+                dimension: "情绪价值供给",
+                dimensionIndex: 3
+            },
+            // 维度5：资源与责任意识（5题）
+            {
+                text: "我有稳定的事业/学业规划，具备一定的自我提升与资源积累能力。",
+                dimension: "资源与责任意识",
+                dimensionIndex: 4
+            },
+            {
+                text: "我对自己的行为负责，不轻易承诺，承诺后会尽力兑现。",
+                dimension: "资源与责任意识",
+                dimensionIndex: 4
+            },
+            {
+                text: "我具备基本的生活自理能力，能妥善安排自己的生活与工作。",
+                dimension: "资源与责任意识",
+                dimensionIndex: 4
+            },
+            {
+                text: "在人际交往中，我能主动承担合理的责任（如约会时的基本礼仪、合作中的分内工作）。",
+                dimension: "资源与责任意识",
+                dimensionIndex: 4
+            },
+            {
+                text: "我有长远的人生规划，对未来的家庭、事业有清晰的方向。",
+                dimension: "资源与责任意识",
+                dimensionIndex: 4
+            },
+            // 维度6：自我接纳与自信（5题）
+            {
+                text: "我能接纳自己的不完美，不因自身缺点而过度自卑。",
+                dimension: "自我接纳与自信",
+                dimensionIndex: 5
+            },
+            {
+                text: "我清楚自己的优势与劣势，能客观评价自己。",
+                dimension: "自我接纳与自信",
+                dimensionIndex: 5
+            },
+            {
+                text: "在公开场合或与异性交往时，我能保持自信，不怯场、不自我否定。",
+                dimension: "自我接纳与自信",
+                dimensionIndex: 5
+            },
+            {
+                text: "我会主动提升自己，但不将他人的评价作为自我价值的唯一标准。",
+                dimension: "自我接纳与自信",
+                dimensionIndex: 5
+            },
+            {
+                text: "我能坚持自己的兴趣爱好，不因他人眼光而放弃自我追求。",
+                dimension: "自我接纳与自信",
+                dimensionIndex: 5
+            }
+        ];
+        
+        // 维度信息
+        const dimensions = [
+            { name: "生理吸引力", maxScore: 25 },
+            { name: "人格特质", maxScore: 25 },
+            { name: "沟通与社交能力", maxScore: 25 },
+            { name: "情绪价值供给", maxScore: 25 },
+            { name: "资源与责任意识", maxScore: 25 },
+            { name: "自我接纳与自信", maxScore: 25 }
+        ];
+        
+        // 答案选项
+        const options = [
+            { text: "完全不符合", value: 1 },
+            { text: "不太符合", value: 2 },
+            { text: "一般", value: 3 },
+            { text: "比较符合", value: 4 },
+            { text: "完全符合", value: 5 }
+        ];
+        
+        // 全局变量
+        let currentQuestionIndex = 0;
+        let answers = new Array(questions.length).fill(0);
+        let radarChart = null;
+        let autoNavigateTimeout = null;
+        let currentTotalScore = 0;
+        let currentDimensionScores = [];
+        
+        // DOM元素
+        const homePage = document.getElementById('home-page');
+        const testPage = document.getElementById('test-page');
+        const resultPage = document.getElementById('result-page');
+        const startTestBtn = document.getElementById('start-test');
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const prevBtn = document.getElementById('prev-btn');
+        const submitBtn = document.getElementById('submit-btn');
+        const progressFill = document.getElementById('progress-fill');
+        const currentQuestionSpan = document.getElementById('current-question');
+        const progressPercent = document.getElementById('progress-percent');
+        const qNumber = document.getElementById('q-number');
+        const autoNavigate = document.getElementById('auto-navigate');
+        const totalScoreElement = document.getElementById('total-score');
+        const levelIndicator = document.getElementById('level-indicator');
+        const dimensionScoresContainer = document.getElementById('dimension-scores');
+        const generalReport = document.getElementById('general-report');
+        const recommendations = document.getElementById('recommendations');
+        const saveResultBtn = document.getElementById('save-result');
+        const backHomeBtn = document.getElementById('back-home');
+        const deepConsultBtn = document.getElementById('deep-consult');
+        const moreTestsBtn = document.getElementById('more-tests');
+        const confirmModal = document.getElementById('confirm-modal');
+        const goSaveBtn = document.getElementById('go-save');
+        const goConsultBtn = document.getElementById('go-consult');
+        
+        // 初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            // 设置事件监听器
+            startTestBtn.addEventListener('click', startTest);
+            prevBtn.addEventListener('click', showPreviousQuestion);
+            submitBtn.addEventListener('click', showResults);
+            saveResultBtn.addEventListener('click', saveResultAsImage);
+            backHomeBtn.addEventListener('click', goBackHome);
+            deepConsultBtn.addEventListener('click', showConsultConfirm);
+            moreTestsBtn.addEventListener('click', goToMoreTests);
+            goSaveBtn.addEventListener('click', goBackToSave);
+            goConsultBtn.addEventListener('click', goToConsultation);
+            
+            // 初始加载第一个问题
+            loadQuestion(currentQuestionIndex);
+        });
+        
+        // 开始测试
+        function startTest() {
+            homePage.classList.remove('active');
+            testPage.classList.add('active');
+            loadQuestion(currentQuestionIndex);
+        }
+        
+        // 加载问题
+        function loadQuestion(index) {
+            const question = questions[index];
+            questionText.textContent = question.text;
+            qNumber.textContent = index + 1;
+            
+            // 更新进度条
+            const progress = ((index + 1) / questions.length) * 100;
+            progressFill.style.width = `${progress}%`;
+            currentQuestionSpan.textContent = index + 1;
+            progressPercent.textContent = `${Math.round(progress)}%`;
+            
+            // 清空选项容器
+            optionsContainer.innerHTML = '';
+            
+            // 生成选项
+            options.forEach((option, optionIndex) => {
+                const optionElement = document.createElement('div');
+                optionElement.className = `option ${answers[index] === option.value ? 'selected' : ''}`;
+                optionElement.dataset.value = option.value;
+                
+                optionElement.innerHTML = `
+                    <label class="option-label">
+                        <div class="option-circle"></div>
+                        <div class="option-text">${option.text}</div>
+                        <div class="option-value">${option.value}分</div>
+                    </label>
+                `;
+                
+                optionElement.addEventListener('click', () => selectOption(index, option.value));
+                optionsContainer.appendChild(optionElement);
+            });
+            
+            // 更新导航按钮
+            prevBtn.style.display = index === 0 ? 'none' : 'inline-block';
+            submitBtn.style.display = index === questions.length - 1 ? 'inline-block' : 'none';
+            
+            // 隐藏自动跳转提示
+            autoNavigate.style.display = 'none';
+            
+            // 如果已回答，则高亮显示
+            if (answers[index] !== 0) {
+                const optionElements = document.querySelectorAll('.option');
+                optionElements.forEach(opt => {
+                    if (parseInt(opt.dataset.value) === answers[index]) {
+                        opt.classList.add('selected');
+                    }
+                });
+            }
+            
+            // 清除之前的自动跳转定时器
+            if (autoNavigateTimeout) {
+                clearTimeout(autoNavigateTimeout);
+                autoNavigateTimeout = null;
+            }
+        }
+        
+        // 选择选项
+        function selectOption(questionIndex, value) {
+            // 保存答案
+            answers[questionIndex] = value;
+            
+            // 更新UI
+            const optionElements = document.querySelectorAll('.option');
+            optionElements.forEach(opt => {
+                opt.classList.remove('selected');
+                if (parseInt(opt.dataset.value) === value) {
+                    opt.classList.add('selected');
+                }
+            });
+            
+            // 显示自动跳转提示
+            autoNavigate.style.display = 'block';
+            
+            // 如果不是最后一题，设置自动跳转到下一题
+            if (questionIndex < questions.length - 1) {
+                autoNavigateTimeout = setTimeout(() => {
+                    currentQuestionIndex = questionIndex + 1;
+                    loadQuestion(currentQuestionIndex);
+                }, 800); // 0.8秒后自动跳转
+            } else {
+                // 最后一题，显示提交按钮
+                submitBtn.style.display = 'inline-block';
+                autoNavigate.textContent = "已选择答案，请点击'查看结果'按钮";
+            }
+        }
+        
+        // 显示上一题
+        function showPreviousQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                loadQuestion(currentQuestionIndex);
+            }
+        }
+        
+        // 显示结果
+        function showResults() {
+            if (answers[currentQuestionIndex] === 0) {
+                alert('请选择答案后再提交');
+                return;
+            }
+            
+            // 检查是否所有问题都已回答
+            const unanswered = answers.findIndex(answer => answer === 0);
+            if (unanswered !== -1) {
+                const confirmSkip = confirm(`您还有${questions.length - unanswered}个问题未回答，确定要提交吗？`);
+                if (!confirmSkip) {
+                    currentQuestionIndex = unanswered;
+                    loadQuestion(currentQuestionIndex);
+                    return;
+                }
+            }
+            
+            testPage.classList.remove('active');
+            resultPage.classList.add('active');
+            
+            // 计算得分
+            const scores = calculateScores();
+            displayResults(scores);
+        }
+        
+        // 计算得分
+        function calculateScores() {
+            const dimensionScores = new Array(dimensions.length).fill(0);
+            
+            // 计算每个维度的总分
+            questions.forEach((question, index) => {
+                dimensionScores[question.dimensionIndex] += answers[index];
+            });
+            
+            // 计算总分
+            const totalScore = dimensionScores.reduce((sum, score) => sum + score, 0);
+            
+            return {
+                dimensionScores,
+                totalScore
+            };
+        }
+        
+        // 显示结果
+        function displayResults(scores) {
+            const { dimensionScores, totalScore } = scores;
+            
+            // 保存分数用于图片生成
+            currentTotalScore = totalScore;
+            currentDimensionScores = dimensionScores;
+            
+            // 显示总分
+            totalScoreElement.textContent = `${totalScore}/150`;
+            
+            // 确定等级
+            let level = "";
+            let levelClass = "";
+            let levelDescription = "";
+            
+            if (totalScore <= 60) {
+                level = "低魅力水平";
+                levelClass = "low-level";
+                levelDescription = "在异性交往中，魅力信号传递较弱，难以快速吸引异性关注；可能在多个维度存在明显不足。";
+            } else if (totalScore <= 120) {
+                level = "中等魅力水平";
+                levelClass = "medium-level";
+                levelDescription = "具备基础的异性魅力，在部分维度有优势，但存在明显的短板；能与异性进行基本的正常交往，但难以给对方留下深刻印象。";
+            } else {
+                level = "高魅力水平";
+                levelClass = "high-level";
+                levelDescription = "在多数维度表现优异，魅力信号传递清晰、稳定；具备较强的异性吸引力，能快速获得异性关注，且能维持长期的吸引力。";
+            }
+            
+            levelIndicator.textContent = level;
+            levelIndicator.style.backgroundColor = 
+                level === "低魅力水平" ? "rgba(244, 67, 54, 0.2)" : 
+                level === "中等魅力水平" ? "rgba(255, 152, 0, 0.2)" : 
+                "rgba(76, 175, 80, 0.2)";
+            levelIndicator.style.color = 
+                level === "低魅力水平" ? "#f44336" : 
+                level === "中等魅力水平" ? "#ff9800" : 
+                "#4caf50";
+            
+            // 显示雷达图
+            createRadarChart(dimensionScores);
+            
+            // 显示维度分数
+            displayDimensionScores(dimensionScores);
+            
+            // 生成报告
+            generateReport(totalScore, dimensionScores, level, levelDescription);
+            
+            // 生成建议
+            generateRecommendations(totalScore, dimensionScores, level);
+        }
+        
+        // 创建雷达图
+        function createRadarChart(dimensionScores) {
+            const ctx = document.getElementById('radar-chart').getContext('2d');
+            
+            // 如果图表已存在，则销毁
+            if (radarChart) {
+                radarChart.destroy();
+            }
+            
+            // 计算百分比（相对于满分25）
+            const normalizedScores = dimensionScores.map(score => (score / 25) * 100);
+            
+            radarChart = new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: dimensions.map(d => d.name),
+                    datasets: [{
+                        label: '您的得分',
+                        data: normalizedScores,
+                        backgroundColor: 'rgba(63, 81, 181, 0.2)',
+                        borderColor: 'rgba(63, 81, 181, 1)',
+                        borderWidth: 2,
+                        pointBackgroundColor: 'rgba(63, 81, 181, 1)',
+                        pointBorderColor: '#fff',
+                        pointBorderWidth: 2,
+                        pointRadius: 4
+                    }]
+                },
+                options: {
+                    scales: {
+                        r: {
+                            angleLines: {
+                                display: true,
+                                color: 'rgba(0, 0, 0, 0.1)'
+                            },
+                            suggestedMin: 0,
+                            suggestedMax: 100,
+                            ticks: {
+                                display: false,
+                                stepSize: 20
+                            },
+                            pointLabels: {
+                                font: {
+                                    size: 14
+                                }
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const index = context.dataIndex;
+                                    return `${dimensions[index].name}: ${dimensionScores[index]}/25 (${Math.round(normalizedScores[index])}%)`;
+                                }
+                            }
+                        }
+                    },
+                    responsive: true,
+                    maintainAspectRatio: false
+                }
+            });
+        }
+        
+        // 显示维度分数
+        function displayDimensionScores(dimensionScores) {
+            dimensionScoresContainer.innerHTML = '';
+            
+            dimensionScores.forEach((score, index) => {
+                const percentage = (score / dimensions[index].maxScore) * 100;
+                
+                const dimensionElement = document.createElement('div');
+                dimensionElement.className = 'dimension-score';
+                dimensionElement.innerHTML = `
+                    <div class="dimension-name">
+                        <span>${dimensions[index].name}</span>
+                        <span class="dimension-value">${score}/25</span>
+                    </div>
+                    <div class="dimension-bar">
+                        <div class="dimension-fill" style="width: ${percentage}%"></div>
+                    </div>
+                `;
+                
+                dimensionScoresContainer.appendChild(dimensionElement);
+            });
+            
+            // 添加动画效果
+            setTimeout(() => {
+                const fills = document.querySelectorAll('.dimension-fill');
+                fills.forEach(fill => {
+                    fill.style.transition = 'width 1.5s ease';
+                });
+            }, 100);
+        }
+        
+        // 生成报告
+        function generateReport(totalScore, dimensionScores, level, levelDescription) {
+            let reportHTML = `<p><strong>您的综合得分：${totalScore}/150</strong></p>`;
+            reportHTML += `<p><strong>评估等级：${level}</strong></p>`;
+            reportHTML += `<p>${levelDescription}</p>`;
+            
+            // 根据总分给出具体分析
+            if (totalScore <= 60) {
+                reportHTML += `
+                    <h4>详细分析：</h4>
+                    <p>根据进化心理学理论，异性魅力的核心源于"生存与繁衍价值"的感知适配性。您的得分表明在多个核心维度上存在提升空间。</p>
+                    <p>从社会交换理论来看，人际吸引本质是"互惠性资源交换"，您的当前状态可能在资源交换的匹配度与预期满足感方面需要加强。</p>
+                    <p>建议从基础维度开始逐一改善，建立基本的自我管理与交往能力。</p>
+                `;
+            } else if (totalScore <= 120) {
+                reportHTML += `
+                    <h4>详细分析：</h4>
+                    <p>根据人格心理学研究，稳定的积极人格特质是异性魅力的重要组成部分。您已具备基础魅力，但在某些维度仍有提升空间。</p>
+                    <p>从进化心理学视角看，您已具备一定的"生存与繁衍价值"信号，但信号的清晰度和稳定性有待加强。</p>
+                    <p>建议针对性提升1-2个维度，打造核心魅力点，让自己在异性交往中更具辨识度。</p>
+                `;
+            } else {
+                reportHTML += `
+                    <h4>详细分析：</h4>
+                    <p>恭喜您！根据多学科理论综合评估，您在异性魅力多个维度表现优异，具备全面且稳定的吸引力。</p>
+                    <p>从进化心理学看，您传递的"生存与繁衍价值"信号清晰明确；从社会交换理论看，您能提供高质量的互惠性资源交换；从人格理论看，您的积极人格特质稳定突出。</p>
+                    <p>建议保持各维度的优势，同时追求"魅力升级"，让魅力更具深度与层次感。</p>
+                `;
+            }
+            
+            // 找出最高分和最低分的维度
+            let maxScoreIndex = 0;
+            let minScoreIndex = 0;
+            
+            for (let i = 1; i < dimensionScores.length; i++) {
+                if (dimensionScores[i] > dimensionScores[maxScoreIndex]) {
+                    maxScoreIndex = i;
+                }
+                if (dimensionScores[i] < dimensionScores[minScoreIndex]) {
+                    minScoreIndex = i;
+                }
+            }
+            
+            reportHTML += `
+                <h4>优势与短板分析：</h4>
+                <p><strong>您的优势维度：${dimensions[maxScoreIndex].name} (${dimensionScores[maxScoreIndex]}/25)</strong> - 这是您最具吸引力的方面，可以进一步强化这一优势。</p>
+                <p><strong>需要关注的维度：${dimensions[minScoreIndex].name} (${dimensionScores[minScoreIndex]}/25)</strong> - 这一维度有较大提升空间，弥补短板能让整体魅力更均衡。</p>
+            `;
+            
+            generalReport.innerHTML = reportHTML;
+        }
+        
+        // 生成建议
+        function generateRecommendations(totalScore, dimensionScores, level) {
+            let recommendationsHTML = '';
+            
+            if (totalScore <= 60) {
+                recommendationsHTML = `
+                    <h4>针对低魅力水平的行动建议：</h4>
+                    <p><strong>1. 基础形象管理（优先改善"生理吸引力"维度）</strong></p>
+                    <ul>
+                        <li><strong>个人卫生：</strong>制定每日卫生清单，包括早晚刷牙、洗脸、洗头；夏季每天洗澡换衣，冬季每周至少洗澡2-3次，避免异味。</li>
+                        <li><strong>体态改善：</strong>每天进行15分钟体态训练，如靠墙站立、拉伸肩颈、踮脚训练。</li>
+                        <li><strong>着装优化：</strong>根据自身身材选择合身衣物，优先选择基础款（如白T恤、牛仔裤），颜色以黑、白、灰、蓝等基础色为主。</li>
+                    </ul>
+                    
+                    <p><strong>2. 基础沟通能力培养（改善"沟通与社交能力"维度）</strong></p>
+                    <ul>
+                        <li><strong>倾听训练：</strong>与他人交流时，专注对方话语，不打断；每听完一段话，用简洁语言复述核心内容。</li>
+                        <li><strong>表达训练：</strong>每天花5分钟进行"自我表达练习"，描述当天经历或表达对某事的看法，要求语言清晰、逻辑连贯。</li>
+                        <li><strong>社交适应：</strong>从熟悉小圈子开始，主动参与社交活动；每次活动至少主动与1位异性交流3-5分钟。</li>
+                    </ul>
+                    
+                    <p><strong>3. 情绪稳定训练（改善"情绪价值供给"维度）</strong></p>
+                    <ul>
+                        <li><strong>情绪觉察：</strong>每天晚上花10分钟记录当天情绪变化，分析情绪产生原因。</li>
+                        <li><strong>情绪调节：</strong>当感到负面情绪时，采用"深呼吸法"缓解情绪；避免在情绪激动时与人交流。</li>
+                        <li><strong>积极情绪传递：</strong>每天主动对身边的人说1句赞美或鼓励的话。</li>
+                    </ul>
+                `;
+            } else if (totalScore <= 120) {
+                recommendationsHTML = `
+                    <h4>针对中等魅力水平的行动建议：</h4>
+                    <p><strong>1. 打造核心魅力点（强化优势维度）</strong></p>
+                    <ul>
+                        <li>若优势为"生理吸引力"：进一步提升形象质感，如学习基础化妆技巧或打理发型；根据自身气质选择风格化衣物，形成独特外在形象。</li>
+                        <li>若优势为"人格特质"：深化积极特质，如参与公益活动提升同理心、学习情绪管理课程强化情绪稳定。</li>
+                        <li>若优势为"沟通能力"：提升沟通的深度与趣味性，学习话题引导技巧、适当加入幽默元素。</li>
+                    </ul>
+                    
+                    <p><strong>2. 弥补短板维度（针对性改善）</strong></p>
+                    <ul>
+                        <li>若短板为"资源与责任意识"：制定短期与长期的事业/学业规划；从小事培养责任意识，如按时赴约、兑现承诺。</li>
+                        <li>若短板为"自我接纳与自信"：每天花5分钟进行"自我肯定练习"，列出自己的3个优点；减少对他人评价的依赖。</li>
+                    </ul>
+                `;
+            } else {
+                recommendationsHTML = `
+                    <h4>针对高魅力水平的行动建议：</h4>
+                    <p><strong>1. 维持优势维度，提升魅力深度</strong></p>
+                    <ul>
+                        <li><strong>内在提升：</strong>深入学习专业领域知识，提升核心竞争力；培养1-2个小众且有深度的兴趣爱好，丰富内在涵养。</li>
+                        <li><strong>外在优化：</strong>关注时尚趋势，根据场合精准匹配形象风格；定期进行健身、护肤等管理，维持良好生理状态。</li>
+                    </ul>
+                    
+                    <p><strong>2. 优化轻微短板，实现魅力均衡</strong></p>
+                    <ul>
+                        <li>若短板为"情绪价值供给"：学习高级情绪共情技巧，如"换位思考+精准回应"；关注异性的隐性情绪需求。</li>
+                        <li>若短板为"社交能力"：拓展社交圈层，参与不同类型的社交活动；学习跨场景沟通技巧。</li>
+                    </ul>
+                    
+                    <p><strong>3. 建立长期魅力维护体系</strong></p>
+                    <ul>
+                        <li><strong>定期自我评估：</strong>每3个月重新完成一次本量表，监测各维度得分变化。</li>
+                        <li><strong>反馈收集：</strong>主动向信任的异性朋友请教，获取自身魅力的真实反馈。</li>
+                        <li><strong>健康管理：</strong>保持规律作息、合理饮食、坚持运动，维持良好的生理与心理状态。</li>
+                    </ul>
+                `;
+            }
+            
+            // 根据最低分维度添加具体建议
+            let minScoreIndex = 0;
+            for (let i = 1; i < dimensionScores.length; i++) {
+                if (dimensionScores[i] < dimensionScores[minScoreIndex]) {
+                    minScoreIndex = i;
+                }
+            }
+            
+            const minDimension = dimensions[minScoreIndex].name;
+            const minScore = dimensionScores[minScoreIndex];
+            
+            recommendationsHTML += `
+                <h4>针对您的最低分维度"${minDimension}" (${minScore}/25) 的具体建议：</h4>
+            `;
+            
+            if (minDimension === "生理吸引力") {
+                recommendationsHTML += `
+                    <ul>
+                        <li>制定每周健身计划，每周至少3次，每次30分钟</li>
+                        <li>学习基础穿搭技巧，找到适合自己的服装风格</li>
+                        <li>注意个人卫生细节，如指甲修剪、发型整理等</li>
+                    </ul>
+                `;
+            } else if (minDimension === "人格特质") {
+                recommendationsHTML += `
+                    <ul>
+                        <li>练习主动表达真诚，不刻意伪装自己</li>
+                        <li>每天花10分钟练习换位思考，理解他人立场</li>
+                        <li>参加情绪管理课程或阅读相关书籍</li>
+                    </ul>
+                `;
+            } else if (minDimension === "沟通与社交能力") {
+                recommendationsHTML += `
+                    <ul>
+                        <li>参加演讲或沟通技巧培训课程</li>
+                        <li>主动参与社交活动，每周至少一次</li>
+                        <li>练习倾听技巧，避免在对话中打断他人</li>
+                    </ul>
+                `;
+            } else if (minDimension === "情绪价值供给") {
+                recommendationsHTML += `
+                    <ul>
+                        <li>学习情绪识别，提高对他人情绪的敏感度</li>
+                        <li>练习积极回应，当他人分享好消息时给予热情反馈</li>
+                        <li>学习简单的安慰技巧，如共情式倾听</li>
+                    </ul>
+                `;
+            } else if (minDimension === "资源与责任意识") {
+                recommendationsHTML += `
+                    <ul>
+                        <li>制定明确的职业/学业发展计划</li>
+                        <li>从小事开始培养责任感，如准时赴约、完成承诺</li>
+                        <li>学习时间管理技巧，提高生活自理能力</li>
+                    </ul>
+                `;
+            } else if (minDimension === "自我接纳与自信") {
+                recommendationsHTML += `
+                    <ul>
+                        <li>每天进行自我肯定练习，记录自己的优点</li>
+                        <li>设定可实现的小目标，每完成一个增强自信心</li>
+                        <li>减少与他人比较，专注于自我成长</li>
+                    </ul>
+                `;
+            }
+            
+            recommendations.innerHTML = recommendationsHTML;
+        }
+        
+        // 保存结果为图片 - 直接生成方法
+        function saveResultAsImage() {
+            // 显示加载状态
+            const originalText = saveResultBtn.innerHTML;
+            saveResultBtn.innerHTML = '<span class="loading"></span> 生成图片中...';
+            saveResultBtn.disabled = true;
+            
+            // 创建临时容器
+            const tempContainer = document.getElementById('temp-canvas-container');
+            tempContainer.innerHTML = '';
+            
+            // 创建报告内容
+            const reportContent = document.createElement('div');
+            reportContent.style.width = '800px';
+            reportContent.style.backgroundColor = '#ffffff';
+            reportContent.style.padding = '20px';
+            reportContent.style.fontFamily = "'Segoe UI', 'Microsoft YaHei', sans-serif";
+            reportContent.style.color = '#212121';
+            reportContent.style.lineHeight = '1.6';
+            
+            // 确定等级和颜色
+            let level = "";
+            let levelColor = "";
+            if (currentTotalScore <= 60) {
+                level = "低魅力水平";
+                levelColor = "#f44336";
+            } else if (currentTotalScore <= 120) {
+                level = "中等魅力水平";
+                levelColor = "#ff9800";
+            } else {
+                level = "高魅力水平";
+                levelColor = "#4caf50";
+            }
+            
+            // 构建维度分数HTML
+            let dimensionScoresHTML = '';
+            currentDimensionScores.forEach((score, index) => {
+                const percentage = (score / 25) * 100;
+                dimensionScoresHTML += `
+                    <div style="background-color: white; border-radius: 8px; padding: 20px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); border-left: 4px solid #3f51b5; margin-bottom: 15px;">
+                        <div style="font-weight: 600; margin-bottom: 10px; color: #002984; display: flex; justify-content: space-between;">
+                            <span>${dimensions[index].name}</span>
+                            <span style="font-weight: 700; color: #3f51b5;">${score}/25</span>
+                        </div>
+                        <div style="height: 10px; background-color: #e0e0e0; border-radius: 5px; margin-top: 10px; overflow: hidden;">
+                            <div style="height: 100%; background-color: #3f51b5; border-radius: 5px; width: ${percentage}%;"></div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            // 获取报告和建议内容
+            const generalReportHTML = generalReport.innerHTML;
+            const recommendationsHTML = recommendations.innerHTML;
+            
+            // 构建完整的报告HTML
+            reportContent.innerHTML = `
+                <div style="text-align: center; margin-bottom: 30px; padding-bottom: 20px; border-bottom: 1px solid #eee;">
+                    <h1 style="color: #002984; font-size: 28px; margin-bottom: 10px;">异性魅力评估报告</h1>
+                    <p style="color: #757575; font-size: 16px;">基于科学理论的个性化评估结果与提升建议</p>
+                </div>
+                
+                <div style="text-align: center; margin: 25px 0; padding: 20px; background: linear-gradient(135deg, #3f51b5, #002984); border-radius: 8px; color: white;">
+                    <div style="font-size: 48px; font-weight: 800; margin-bottom: 5px;">${currentTotalScore}/150</div>
+                    <div style="font-size: 18px; opacity: 0.9;">综合魅力指数</div>
+                    <div style="display: inline-block; padding: 8px 20px; border-radius: 30px; font-weight: 600; margin: 15px 0; background-color: rgba(255, 255, 255, 0.2); color: ${levelColor};">${level}</div>
+                </div>
+                
+                <div style="margin: 30px 0;">
+                    <canvas id="temp-radar-chart" width="600" height="300"></canvas>
+                </div>
+                
+                <div style="margin: 30px 0;">
+                    ${dimensionScoresHTML}
+                </div>
+                
+                <div style="margin: 30px 0; padding: 25px; background-color: white; border-radius: 8px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);">
+                    <h3 style="color: #002984; margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px solid #eee; font-size: 20px;">
+                        <span style="color: #3f51b5; margin-right: 10px;">📊</span>综合评估报告
+                    </h3>
+                    <div style="font-size: 16px;">${generalReportHTML}</div>
+                </div>
+                
+                <div style="margin: 30px 0; padding: 25px; background-color: white; border-radius: 8px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);">
+                    <h3 style="color: #002984; margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px solid #eee; font-size: 20px;">
+                        <span style="color: #3f51b5; margin-right: 10px;">💡</span>个性化提升建议
+                    </h3>
+                    <div style="font-size: 16px;">${recommendationsHTML}</div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 30px; padding-top: 20px; border-top: 1px solid #eee; color: #757575; font-size: 14px;">
+                    <p>© 2023 异性魅力评估量表（科学版） | 基于进化心理学、社会交换理论、人格心理学</p>
+                </div>
+            `;
+            
+            // 将内容添加到临时容器
+            tempContainer.appendChild(reportContent);
+            
+            // 创建临时雷达图
+            setTimeout(() => {
+                const tempCtx = document.getElementById('temp-radar-chart').getContext('2d');
+                
+                // 计算百分比（相对于满分25）
+                const normalizedScores = currentDimensionScores.map(score => (score / 25) * 100);
+                
+                new Chart(tempCtx, {
+                    type: 'radar',
+                    data: {
+                        labels: dimensions.map(d => d.name),
+                        datasets: [{
+                            label: '您的得分',
+                            data: normalizedScores,
+                            backgroundColor: 'rgba(63, 81, 181, 0.2)',
+                            borderColor: 'rgba(63, 81, 181, 1)',
+                            borderWidth: 2,
+                            pointBackgroundColor: 'rgba(63, 81, 181, 1)',
+                            pointBorderColor: '#fff',
+                            pointBorderWidth: 2,
+                            pointRadius: 4
+                        }]
+                    },
+                    options: {
+                        scales: {
+                            r: {
+                                angleLines: { display: true, color: 'rgba(0, 0, 0, 0.1)' },
+                                suggestedMin: 0,
+                                suggestedMax: 100,
+                                ticks: { display: false, stepSize: 20 },
+                                pointLabels: { font: { size: 14 } }
+                            }
+                        },
+                        plugins: {
+                            legend: { display: false }
+                        },
+                        responsive: false,
+                        maintainAspectRatio: false
+                    }
+                });
+                
+                // 等待图表渲染
+                setTimeout(() => {
+                    // 使用html2canvas生成图片
+                    html2canvas(reportContent, {
+                        scale: 2,
+                        backgroundColor: '#ffffff',
+                        logging: false,
+                        useCORS: true
+                    }).then(canvas => {
+                        // 创建下载链接
+                        const link = document.createElement('a');
+                        link.download = '异性魅力评估报告.png';
+                        link.href = canvas.toDataURL('image/png');
+                        link.click();
+                        
+                        // 恢复按钮状态
+                        saveResultBtn.innerHTML = originalText;
+                        saveResultBtn.disabled = false;
+                    }).catch(error => {
+                        console.error('生成图片时出错:', error);
+                        alert('保存图片时出现问题，请稍后重试。');
+                        saveResultBtn.innerHTML = originalText;
+                        saveResultBtn.disabled = false;
+                    });
+                }, 500);
+            }, 100);
+        }
+        
+        // 回到首页
+        function goBackHome() {
+            resultPage.classList.remove('active');
+            homePage.classList.add('active');
+            
+            // 重置测试状态
+            currentQuestionIndex = 0;
+            answers = new Array(questions.length).fill(0);
+            loadQuestion(currentQuestionIndex);
+        }
+        
+        // 显示咨询确认
+        function showConsultConfirm() {
+            confirmModal.classList.add('active');
+        }
+        
+        // 跳转到更多测试
+        function goToMoreTests() {
+            window.open('https://xhslink.com/m/genPHyd6j0', '_blank');
+        }
+        
+        // 返回保存
+        function goBackToSave() {
+            confirmModal.classList.remove('active');
+            saveResultBtn.scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // 跳转到咨询
+        function goToConsultation() {
+            confirmModal.classList.remove('active');
+            window.open('https://xhslink.com/m/genPHyd6j0', '_blank');
+        }
+    </script>
+</body>
+</html>
